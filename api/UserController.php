@@ -17,41 +17,37 @@ class UserController {
 
         echo json_encode([
             "error" => false,
-            "statusCode" => 200
-            "message"=>"Users fetched successfully"
+            "statusCode" => 200,
+            "message" => "Users fetched successfully",
             "data" => $users
         ]);
     }
 
     // GET SINGLE USER
-    public static function getUser($conn){
+public static function getUser($conn){
 
-        $data = json_decode(file_get_contents("php://input"), true);
+    $id = $_POST['id'];
 
-        $id = $data['id'];
+    $sql = "SELECT * FROM users WHERE id=$id";
 
-        $sql = "SELECT * FROM users WHERE id=$id";
+    $result = mysqli_query($conn, $sql);
 
-        $result = mysqli_query($conn, $sql);
+    $user = mysqli_fetch_assoc($result);
 
-        $user = mysqli_fetch_assoc($result);
-
-        echo json_encode([
-            "error" => false,
-            "statusCode" => 200
-            "message"=>"User fetched successfully"
-            "data" => $user
-        ]);
-    }
+    echo json_encode([
+        "error" => false,
+        "statusCode" => 200,
+        "message" => "User fetched successfully",
+        "data" => $user
+    ]);
+}
 
     // ADD USER
     public static function addUser($conn){
 
-        $data = json_decode(file_get_contents("php://input"), true);
-
-        $name = $data['name'];
-        $email = $data['email'];
-        $age = $data['age'];
+        $name = $_POST['name'];
+        $email = $_POST['email'];
+        $age = $_POST['age'];
 
         $sql = "INSERT INTO users(name,email,age)
                 VALUES('$name','$email','$age')";
@@ -59,16 +55,16 @@ class UserController {
         if(mysqli_query($conn, $sql)){
 
             echo json_encode([
-                 "error" => false,
-                 "statusCode" => 201
-                 "message"=>"User inserted successfully"
+                "error" => false,
+                "statusCode" => 201,
+                "message" => "User inserted successfully"
             ]);
 
         }else{
 
             echo json_encode([
-               "error" => true,
-                 "statusCode" => 500
+                "error" => true,
+                "statusCode" => 500,
                 "message" => mysqli_error($conn)
             ]);
         }
@@ -77,12 +73,10 @@ class UserController {
     // UPDATE USER
     public static function updateUser($conn){
 
-        $data = json_decode(file_get_contents("php://input"), true);
-
-        $id = $data['id'];
-        $name = $data['name'];
-        $email = $data['email'];
-        $age = $data['age'];
+        $id = $_POST['id'];
+        $name = $_POST['name'];
+        $email = $_POST['email'];
+        $age = $_POST['age'];
 
         $sql = "UPDATE users
                 SET name='$name',
@@ -93,16 +87,16 @@ class UserController {
         if(mysqli_query($conn, $sql)){
 
             echo json_encode([
-                 "error" => false,
-                 "statusCode" => 200
-                 "message"=>"User updated successfully"
+                "error" => false,
+                "statusCode" => 200,
+                "message" => "User updated successfully"
             ]);
 
         }else{
 
             echo json_encode([
-                 "error" => false,
-                 "statusCode" => 200
+                "error" => true,
+                "statusCode" => 500,
                 "message" => mysqli_error($conn)
             ]);
         }
@@ -111,23 +105,23 @@ class UserController {
     // DELETE USER
     public static function deleteUser($conn){
 
-        $data = json_decode(file_get_contents("php://input"), true);
-
-        $id = $data['id'];
+        $id = $_POST['id'];
 
         $sql = "DELETE FROM users WHERE id=$id";
 
         if(mysqli_query($conn, $sql)){
 
             echo json_encode([
-                "status" => true,
-                "message" => "User Deleted"
+                "error" => false,
+                "statusCode" => 200,
+                "message" => "User deleted successfully"
             ]);
 
         }else{
 
             echo json_encode([
-                "status" => false,
+                "error" => true,
+                "statusCode" => 500,
                 "message" => mysqli_error($conn)
             ]);
         }
